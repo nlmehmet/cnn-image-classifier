@@ -66,3 +66,7 @@ python src/seed_study.py --output-dir runs/study-01 --data-dir data --seeds 42 4
 ```
 
 Choose a fresh output directory. The fixed configuration is trained for every seed, each with validation-based checkpoint selection and one final test evaluation. The summary reports every result, arithmetic means, sample standard deviations, versions, and hashes of source and output files. Seeds vary both split and initialization; this is not a fixed-split comparison. The one-epoch, two-seed CPU workflow is a pilot, not a replacement for the historical 15-epoch results or a claim of equivalent accuracy. Do not choose configurations based on these test scores.
+
+### Verified real-data pilot
+
+[Two-seed CPU pilot (one epoch per seed)](https://github.com/nlmehmet/cnn-image-classifier/actions/runs/46376041094) completed on CIFAR-10: validation accuracies 56.66% and 61.94%; held-out test accuracies 56.93% and 61.45%. Mean test accuracy: 59.19% (sample standard deviation 3.20 percentage points). This is a smoke-scale experiment, not a full training benchmark or evidence of superiority over archived configurations. Use distinct experiment names/output folders; training rejects existing result/checkpoint paths before dataset loading.
