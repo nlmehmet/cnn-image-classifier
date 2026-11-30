@@ -60,6 +60,12 @@ def parse_args(argv=None):
 
 def main(argv=None):
     args = parse_args(argv)
+    results_dir, models_dir = Path(args.results_dir), Path(args.models_dir)
+    result_path = results_dir / f"{args.name}.json"
+    checkpoint_path = models_dir / f"{args.name}.pt"
+    for path in (result_path, checkpoint_path):
+        if path.exists() or path.is_symlink():
+            raise FileExistsError(f"Output already exists: {path}. Choose a new experiment name.")
     torch.manual_seed(args.seed)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     print(f"Cihaz: {device}")
@@ -72,11 +78,9 @@ def main(argv=None):
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs)
     criterion = nn.CrossEntropyLoss()
 
-    results_dir, models_dir = Path(args.results_dir), Path(args.models_dir)
     results_dir.mkdir(parents=True, exist_ok=True)
     models_dir.mkdir(parents=True, exist_ok=True)
     history = {"train_loss": [], "val_acc": []}
-    checkpoint_path = models_dir / f"{args.name}.pt"
     best_acc, start = -1.0, time.time()
 
     for epoch in range(1, args.epochs + 1):
@@ -110,7 +114,7 @@ def main(argv=None):
     result = {"name": args.name, "args": vars(args), "best_val_acc": best_acc,
               "test_acc": test_acc, "selection_metric": "val_acc",
               "seconds": round(time.time() - start), "history": history}
-    with open(results_dir / f"{args.name}.json", "w") as f:
+    with result_path.open("x", encoding="utf-8") as f:
         json.dump(result, f, indent=2)
     print(f"Bitti. En iyi doğrulama: {best_acc:.4f}; son test: {test_acc:.4f}")
 

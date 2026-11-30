@@ -28,6 +28,29 @@ class WorkflowTests(unittest.TestCase):
                     train.parse_args(['--name', 'test', *options])
                 self.assertEqual(error.exception.code, 2)
 
+    def test_existing_outputs_rejected_before_loading_data(self):
+        for kind in ("result", "checkpoint", "result_symlink", "checkpoint_symlink"):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                results, models = root / "results", root / "models"
+                results.mkdir()
+                models.mkdir()
+                path = results / "trial.json" if kind.startswith("result") else models / "trial.pt"
+                if kind.endswith("symlink"):
+                    path.symlink_to(root / "missing")
+                else:
+                    path.write_bytes(b"preserve")
+                with patch.object(train, "get_training_loaders") as loader:
+                    with self.assertRaises(FileExistsError):
+                        train.main(["--name", "trial", "--results-dir", str(results),
+                                    "--models-dir", str(models)])
+                    loader.assert_not_called()
+                if kind.endswith("symlink"):
+                    self.assertTrue(path.is_symlink())
+                    self.assertFalse(path.exists())
+                else:
+                    self.assertEqual(path.read_bytes(), b"preserve")
+
     def test_batch_script_from_another_directory(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

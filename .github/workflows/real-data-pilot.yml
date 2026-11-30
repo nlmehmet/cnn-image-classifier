@@ -1,0 +1,31 @@
+name: Real CIFAR-10 validation pilot
+on:
+  push:
+    branches: ['feat/reproducible-seed-study']
+    paths: ['.github/workflows/real-data-pilot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: real-data-pilot
+  cancel-in-progress: false
+jobs:
+  cpu-pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install CPU dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/cnn"
+          "$RUNNER_TEMP/cnn/bin/python" -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - name: Run two prespecified one-epoch baseline trials
+        run: |
+          "$RUNNER_TEMP/cnn/bin/python" src/seed_study.py --output-dir "$RUNNER_TEMP/cifar-pilot" --data-dir "$RUNNER_TEMP/cifar-data" --epochs 1 --seeds 42 43 --workers 2
+          cat "$RUNNER_TEMP/cifar-pilot/summary.json"

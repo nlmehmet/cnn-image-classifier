@@ -1,9 +1,9 @@
 name: Synthetic CPU workflow checks
 on:
   push:
-    branches: [main, 'docs/portfolio-readiness']
+    branches: [main, 'docs/portfolio-readiness', 'feat/reproducible-seed-study']
   pull_request:
-    branches: [main]
+    branches: [main, 'docs/portfolio-readiness']
 permissions:
   contents: read
 jobs:
