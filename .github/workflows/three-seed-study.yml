@@ -1,0 +1,38 @@
+name: CIFAR-10 three-seed validation study
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/three-seed-study.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: full-cifar-study
+  cancel-in-progress: false
+jobs:
+  cpu-study:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install CPU dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/cnn"
+          "$RUNNER_TEMP/cnn/bin/python" -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - name: Run three prespecified 15-epoch augmentation and BN trials
+        run: |
+          "$RUNNER_TEMP/cnn/bin/python" src/seed_study.py --output-dir "$RUNNER_TEMP/cifar-study" --data-dir "$RUNNER_TEMP/cifar-data" --epochs 15 --seeds 42 43 44 --workers 2 --augment --bn
+          cat "$RUNNER_TEMP/cifar-study/summary.json"
+      - name: Store measured study report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cifar-three-seed-report
+          path: ${{ runner.temp }}/cifar-study/summary.json
+          if-no-files-found: error
+          retention-days: 30
