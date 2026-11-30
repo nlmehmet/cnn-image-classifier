@@ -1,5 +1,9 @@
 # CIFAR-10 CNN Image Classifier
 
+[![Synthetic CPU checks](https://github.com/nlmehmet/cnn-image-classifier/actions/workflows/validation.yml/badge.svg?branch=main)](https://github.com/nlmehmet/cnn-image-classifier/actions/workflows/validation.yml)
+
+[Verified development CI](https://github.com/nlmehmet/cnn-image-classifier/actions/runs/46382928477) · Current main status is shown by the badge.
+
 A PyTorch image-classification study comparing data augmentation, batch normalization and dropout in a compact convolutional neural network. The repository includes training, checkpointing, evaluation, inference and synthetic-data workflow tests.
 
 [Original Turkish documentation and full CLI reference](README.tr.md)
@@ -14,7 +18,7 @@ A PyTorch image-classification study comparing data augmentation, batch normaliz
 | aug | 80.16% |
 | aug_bn | 81.94% |
 
-**Important:** these archived experiments selected the best epoch using test accuracy. They may be optimistic and are not evidence of the corrected validation-based pipeline's accuracy. No new CIFAR-10 training is claimed here.
+**Important:** these archived experiments selected the best epoch using test accuracy. They may be optimistic and are not evidence of the corrected validation-based pipeline's accuracy. The separate bounded real-data pilot below uses validation-based checkpoint selection.
 
 ![Archived training curves](results/curves.png)
 ![Archived confusion matrix](results/confusion_matrix.png)
@@ -57,7 +61,7 @@ python src/evaluate.py --curves-only --output-dir /tmp/cnn-plots
 
 ## Engineering scope
 
-The tests cover data splitting, training and checkpoint lifecycle, validation-only selection, final test measurement, CLI inference and output paths. Further work: multi-seed experiments, uncertainty reporting, calibration and real-world generalization. No repository license has been selected.
+The tests cover data splitting, training and checkpoint lifecycle, validation-only selection, final test measurement, CLI inference and output paths. The multi-seed runner is now on main. Full-scale replicated experiments, calibration and real-world generalization remain future work. No repository license has been selected.
 
 ## Prespecified multi-seed experiment runner
 
