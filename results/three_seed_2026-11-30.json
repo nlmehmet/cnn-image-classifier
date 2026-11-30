@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "configuration": {
+    "epochs": 15,
+    "batch_size": 128,
+    "workers": 2,
+    "augment": true,
+    "bn": true,
+    "dropout": 0,
+    "val_fraction": 0.1,
+    "lr": 0.001
+  },
+  "interpretation": "Seeds vary both data split and initialization; no selection across test scores.",
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu"
+  },
+  "source_sha256": {
+    "checkpoint.py": "cae62eba351a1949accfc8ebde7a8b27af1f144f3d5bfea7d9d793314f6dfa4a",
+    "data.py": "519935533a8e39e459880cb4e2d3e92538f6d29f1d6b723a64e9103b021b60c9",
+    "evaluate.py": "7f41b1b218bcf20c44c8b5f12815c376b91ee6c834f8766dd8ad0feca11c02b8",
+    "model.py": "c84b6480aa93389c05217af0a96ff3ee019e93c54b2fed4b1fd04b18f99cf57f",
+    "predict.py": "abb795333ae1e121737622b0b2d6c50e30b65c66b11ae71420e8b7108d650b67",
+    "seed_study.py": "605db1d7cd3a8685a83be356f64ca8edf301c10a736ff72ae34de673f9a34871",
+    "train.py": "73a1baf9bd508555c60be2aca9d78058b6d2dd53d3dc1391bdf80019363f9ed6"
+  },
+  "artifact_sha256": {
+    "seed_42/results/seed_42.json": "37e6479fdba9870856f21aa62ac61e63154ef56bdbed7b8df9bd0f3adc639f18",
+    "seed_42/models/seed_42.pt": "08d95d87f55af226766b8ca20cad0edb6d5edc32ee8221b6e142618fb12a8822",
+    "seed_43/results/seed_43.json": "aa5a8210acfe925bcf65bd45f3a600d2eba042c11ed9713643e23a85914aa539",
+    "seed_43/models/seed_43.pt": "befe953f774895889b8206bddecbb6bbcc4347ea890519372070bbccfa2d12f7",
+    "seed_44/results/seed_44.json": "84032bbff6114e91eb0e2b0e45ff1c9b1626e8f0a0b1428e601e1f03523b823b",
+    "seed_44/models/seed_44.pt": "3861d83815df40d8d84faf169c14a090c60197549e9f75c65b283963d941605a"
+  },
+  "metrics": {
+    "best_val_acc": {
+      "mean": 0.8212666666666667,
+      "sample_std": 0.008681781691181457,
+      "values": [
+        0.8238,
+        0.8284,
+        0.8116
+      ]
+    },
+    "test_acc": {
+      "mean": 0.8145,
+      "sample_std": 0.0014000000000000362,
+      "values": [
+        0.8161,
+        0.8135,
+        0.8139
+      ]
+    }
+  }
+}

@@ -61,7 +61,7 @@ python src/evaluate.py --curves-only --output-dir /tmp/cnn-plots
 
 ## Engineering scope
 
-The tests cover data splitting, training and checkpoint lifecycle, validation-only selection, final test measurement, CLI inference and output paths. The multi-seed runner is now on main. Full-scale replicated experiments, calibration and real-world generalization remain future work. No repository license has been selected.
+The tests cover data splitting, training and checkpoint lifecycle, validation-only selection, final test measurement, CLI inference and output paths. The multi-seed runner is now on main. The prespecified three-seed 15-epoch study below completed. Calibration, independent dataset evaluation and real-world generalization remain future work. No repository license has been selected.
 
 ## Prespecified multi-seed experiment runner
 
@@ -74,3 +74,17 @@ Choose a fresh output directory. The fixed configuration is trained for every se
 ### Verified real-data pilot
 
 [Two-seed CPU pilot (one epoch per seed)](https://github.com/nlmehmet/cnn-image-classifier/actions/runs/46376041094) completed on CIFAR-10: validation accuracies 56.66% and 61.94%; held-out test accuracies 56.93% and 61.45%. Mean test accuracy: 59.19% (sample standard deviation 3.20 percentage points). This is a smoke-scale experiment, not a full training benchmark or evidence of superiority over archived configurations. Use distinct experiment names/output folders; training rejects existing result/checkpoint paths before dataset loading.
+
+### Verified 15-epoch study — 30 November 2026
+
+Three prespecified seeds, fixed augmentation and batch normalization, no dropout, validation-selected checkpoints, one held-out test evaluation per run.
+
+| Seed | Best validation accuracy | Held-out test accuracy |
+| --- | ---: | ---: |
+| 42 | 82.38% | 81.61% |
+| 43 | 82.84% | 81.35% |
+| 44 | 81.16% | 81.39% |
+
+**Mean held-out test accuracy: 81.45% ± 0.14 percentage points (sample standard deviation, n=3).** This is not a confidence interval or proof of generalization beyond CIFAR-10. Both initialization and training/validation split vary by seed.
+
+[Passing training CI](https://github.com/nlmehmet/cnn-image-classifier/actions/runs/46492751718) · [Permanent study summary](results/three_seed_2026-11-30.json). The summary records software versions and source/output hashes; checkpoints are not distributed. Historical test-selected results are not directly comparable.
