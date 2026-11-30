@@ -58,3 +58,11 @@ python src/evaluate.py --curves-only --output-dir /tmp/cnn-plots
 ## Engineering scope
 
 The tests cover data splitting, training and checkpoint lifecycle, validation-only selection, final test measurement, CLI inference and output paths. Further work: multi-seed experiments, uncertainty reporting, calibration and real-world generalization. No repository license has been selected.
+
+## Prespecified multi-seed experiment runner
+
+```bash
+python src/seed_study.py --output-dir runs/study-01 --data-dir data --seeds 42 43 44 --epochs 15 --augment --bn
+```
+
+Choose a fresh output directory. The fixed configuration is trained for every seed, each with validation-based checkpoint selection and one final test evaluation. The summary reports every result, arithmetic means, sample standard deviations, versions, and hashes of source and output files. Seeds vary both split and initialization; this is not a fixed-split comparison. The one-epoch, two-seed CPU workflow is a pilot, not a replacement for the historical 15-epoch results or a claim of equivalent accuracy. Do not choose configurations based on these test scores.
