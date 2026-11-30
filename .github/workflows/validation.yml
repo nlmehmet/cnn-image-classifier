@@ -1,0 +1,26 @@
+name: Synthetic CPU workflow checks
+on:
+  push:
+    branches: [main, 'docs/portfolio-readiness']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run scoped validation
+        run: |
+          python3 -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          python3 -m pip install matplotlib scikit-learn numpy
+          python3 -m unittest discover -s tests -v
